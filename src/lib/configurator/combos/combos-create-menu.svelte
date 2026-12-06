@@ -20,6 +20,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import KeycodeAccordion from "$lib/components/keycode-accordion.svelte"
   import * as KeycodeButton from "$lib/components/keycode-button"
   import { Button } from "$lib/components/ui/button"
+  import { t } from "$lib/i18n"
   import {
     COMBO_KEY_NONE,
     DEFAULT_COMBO_TERM,
@@ -57,15 +58,15 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   const issueMessage = $derived.by(() => {
     switch (issue) {
       case "too-few-keys":
-        return "Select at least 2 keys on the keyboard."
+        return t("combos.error.tooFew")
       case "duplicate-keys":
-        return "Combo keys must be distinct."
+        return t("combos.error.duplicate")
       case "advanced-key":
-        return "A selected key already has an Advanced Key on this layer."
+        return t("combos.error.advancedKey")
       case "invalid-keycode":
-        return "Select a result keycode (not None or Transparent)."
+        return t("combos.error.invalidKeycode")
       case "duplicate-combo":
-        return "Another combo already uses this key set on this layer."
+        return t("combos.error.duplicateCombo")
       default:
         return null
     }
@@ -75,14 +76,14 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 <div class="grid size-full grid-cols-[minmax(0,1fr)_24rem]">
   <FixedScrollArea class="flex flex-col gap-4 p-4">
     <div class="flex items-center justify-between gap-4">
-      <div class="font-semibold">New Combo</div>
+      <div class="font-semibold">{t("combos.newTitle")}</div>
       <div class="flex items-center gap-2">
         <Button
           onclick={() => combosState.createClose()}
           size="sm"
           variant="outline"
         >
-          Cancel
+          {t("common.cancel")}
         </Button>
         <Button
           disabled={issue !== null || !combos}
@@ -97,25 +98,23 @@ this program. If not, see <https://www.gnu.org/licenses/>.
           }}
           size="sm"
         >
-          Save
+          {t("common.save")}
         </Button>
       </div>
     </div>
     <div class="grid text-sm">
-      <span class="font-medium"
-        >Select 2–4 trigger keys, then a result keycode.</span
-      >
+      <span class="font-medium">{t("combos.selectInstruction")}</span>
       <span class="text-muted-foreground">
-        Keys with an Advanced Key on this layer cannot be used.
+        {t("combos.advancedKeyWarning")}
       </span>
     </div>
     <div class="flex flex-wrap items-center gap-2">
-      <span class="text-sm text-muted-foreground">Keys</span>
+      <span class="text-sm text-muted-foreground">{t("common.keys")}</span>
       {#each { length: 4 }, i (i)}
         <div class="p-0.5" style={unitToStyle()}>
           {#if !keymap || keys[i] === undefined}
             <KeyButton class="border-dashed font-normal text-muted-foreground">
-              <span>{i < 2 ? "Required" : "Optional"}</span>
+              <span>{i < 2 ? t("common.required") : t("common.optional")}</span>
             </KeyButton>
           {:else}
             <KeycodeButton.Root keycode={keymap[layer][keys[i]]} />
@@ -124,11 +123,11 @@ this program. If not, see <https://www.gnu.org/licenses/>.
       {/each}
     </div>
     <div class="flex items-center gap-4">
-      <span class="text-sm text-muted-foreground">Result</span>
+      <span class="text-sm text-muted-foreground">{t("common.result")}</span>
       <div class="p-0.5" style={unitToStyle()}>
         {#if keycode === Keycode.KC_NO}
           <KeyButton class="border-dashed font-normal text-muted-foreground">
-            <span>Assign</span>
+            <span>{t("common.assign")}</span>
           </KeyButton>
         {:else}
           <KeycodeButton.Root {keycode} />
@@ -137,12 +136,12 @@ this program. If not, see <https://www.gnu.org/licenses/>.
     </div>
     <CommitSlider
       bind:committed={termMs}
-      description="Time window to complete the chord after the first key press."
+      description={t("combos.termDescription")}
       display={(v) => `${v}ms`}
       min={MIN_COMBO_TERM}
       max={MAX_COMBO_TERM}
       step={10}
-      title="Combo term (ms)"
+      title={t("combos.termTitle")}
     />
     {#if issueMessage}
       <p class="text-sm text-destructive">{issueMessage}</p>

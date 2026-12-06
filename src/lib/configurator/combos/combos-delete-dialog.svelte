@@ -16,6 +16,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 <script lang="ts">
   import { Button } from "$lib/components/ui/button"
   import * as Dialog from "$lib/components/ui/dialog"
+  import { t } from "$lib/i18n"
   import { defaultCombo, type HMK_Combo } from "$lib/libhmk/combos"
   import type { ComponentProps } from "svelte"
   import { combosStateContext } from "../context.svelte"
@@ -39,15 +40,17 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   <Dialog.Trigger {...props}>{@render children?.()}</Dialog.Trigger>
   <Dialog.Content>
     <Dialog.Header>
-      <Dialog.Title>Remove this Combo?</Dialog.Title>
+      <Dialog.Title>{t("combos.removeTitle")}</Dialog.Title>
       <Dialog.Description>
-        Are you sure you want to remove this combo?
+        {t("combos.removeDescription")}
       </Dialog.Description>
     </Dialog.Header>
     <Dialog.Footer>
       <Dialog.Close>
         {#snippet child({ props })}
-          <Button size="sm" variant="outline" {...props}>Cancel</Button>
+          <Button size="sm" variant="outline" {...props}
+            >{t("common.cancel")}</Button
+          >
         {/snippet}
       </Dialog.Close>
       <Dialog.Close
@@ -62,7 +65,9 @@ this program. If not, see <https://www.gnu.org/licenses/>.
         }}
       >
         {#snippet child({ props })}
-          <Button size="sm" variant="destructive" {...props}>Remove</Button>
+          <Button size="sm" variant="destructive" {...props}
+            >{t("common.remove")}</Button
+          >
         {/snippet}
       </Dialog.Close>
     </Dialog.Footer>

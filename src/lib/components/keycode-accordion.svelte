@@ -15,6 +15,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 <script lang="ts">
   import { XIcon } from "@lucide/svelte"
+  import { t, type MessageKey } from "$lib/i18n"
   import { keyboardContext } from "$lib/keyboard"
   import {
     getCategorizedKeycodes,
@@ -38,6 +39,23 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
   let search = $state("")
   let accordionValue = $state(["Basic"])
+
+  const categoryLabels: Record<string, MessageKey> = {
+    Basic: "keycodes.category.basic",
+    Extended: "keycodes.category.extended",
+    Special: "keycodes.category.special",
+    Profiles: "keycodes.category.profiles",
+    Media: "keycodes.category.media",
+    Mouse: "keycodes.category.mouse",
+    "Advanced Keys": "keycodes.category.advancedKeys",
+    Gamepad: "keycodes.category.gamepad",
+    Unknown: "keycodes.category.unknown",
+  }
+
+  const categoryLabel = (category: string) => {
+    const key = categoryLabels[category]
+    return key ? t(key) : category
+  }
 
   const getAccordionValue = () =>
     search === "" ? accordionValue : Object.values(keycodeCategories)
@@ -69,11 +87,11 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 <div class={cn("flex w-full flex-col gap-2", className)} {...props}>
   <div class="flex justify-end">
     <InputGroup.Root class="w-60">
-      <InputGroup.Input bind:value={search} placeholder="Search..." />
+      <InputGroup.Input bind:value={search} placeholder={t("common.search")} />
       <InputGroup.Addon align="inline-end">
         <InputGroup.Button onclick={() => (search = "")} size="icon-xs">
           <XIcon />
-          <span class="sr-only">Clear Search</span>
+          <span class="sr-only">{t("common.clearSearch")}</span>
         </InputGroup.Button>
       </InputGroup.Addon>
     </InputGroup.Root>
@@ -85,7 +103,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
     {#each filteredKeycodes as [category, keycodes] (category)}
       {#if keycodes.length > 0}
         <Accordion.Item value={category}>
-          <Accordion.Trigger>{category}</Accordion.Trigger>
+          <Accordion.Trigger>{categoryLabel(category)}</Accordion.Trigger>
           <Accordion.Content class="flex flex-wrap text-sm">
             {#each keycodes as keycode (keycode)}
               <div class="p-0.5" style={unitToStyle()}>

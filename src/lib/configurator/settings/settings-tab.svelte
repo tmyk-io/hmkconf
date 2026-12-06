@@ -18,6 +18,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import Switch from "$lib/components/switch.svelte"
   import { Button } from "$lib/components/ui/button"
   import * as Dialog from "$lib/components/ui/dialog"
+  import { t } from "$lib/i18n"
   import { keyboardContext } from "$lib/keyboard"
   import { cn, isFeatureAvailable, type WithoutChildren } from "$lib/utils"
   import type { HTMLAttributes } from "svelte/elements"
@@ -57,16 +58,15 @@ this program. If not, see <https://www.gnu.org/licenses/>.
             })
         }
         id="8000hz-polling-rate"
-        title="8000Hz Polling Rate"
-        description="Enable the 8000Hz polling rate for faster response times, but may increase the CPU usage of the host device. Restart the keyboard to apply changes. This setting applies globally across all profiles."
+        title={t("settings.polling.title")}
+        description={t("settings.polling.description")}
       />
     {/if}
     <div class="flex flex-col gap-2">
       <div class="grid text-sm text-wrap">
-        <span class="font-semibold">Restart Keyboard</span>
+        <span class="font-semibold">{t("settings.restart.title")}</span>
         <span class="text-muted-foreground">
-          The keyboard will disconnect and reconnect. No changes will be made to
-          your keyboard settings.
+          {t("settings.restart.description")}
         </span>
       </div>
       <div>
@@ -76,16 +76,15 @@ this program. If not, see <https://www.gnu.org/licenses/>.
           size="sm"
           variant="outline"
         >
-          Restart Keyboard
+          {t("settings.restart.button")}
         </Button>
       </div>
     </div>
     <div class="flex flex-col gap-2">
       <div class="grid text-sm text-wrap">
-        <span class="font-semibold">Enter Bootloader Mode</span>
+        <span class="font-semibold">{t("settings.bootloader.title")}</span>
         <span class="text-muted-foreground">
-          The keyboard will restart and enter bootloader mode if it is supported
-          by the firmware. No changes will be made to your keyboard settings.
+          {t("settings.bootloader.description")}
         </span>
       </div>
       <div>
@@ -95,16 +94,15 @@ this program. If not, see <https://www.gnu.org/licenses/>.
           size="sm"
           variant="outline"
         >
-          Enter Bootloader Mode
+          {t("settings.bootloader.button")}
         </Button>
       </div>
     </div>
     <div class="flex flex-col gap-2">
       <div class="grid text-sm text-wrap">
-        <span class="font-semibold">Factory Reset</span>
+        <span class="font-semibold">{t("settings.factoryReset.title")}</span>
         <span class="text-muted-foreground">
-          Revert the keyboard to its factory settings defined by the firmware.
-          All user data and settings will be lost.
+          {t("settings.factoryReset.description")}
         </span>
       </div>
       <div>
@@ -117,27 +115,31 @@ this program. If not, see <https://www.gnu.org/licenses/>.
                 variant="destructive"
                 {...props}
               >
-                Factory Reset
+                {t("settings.factoryReset.button")}
               </Button>
             {/snippet}
           </Dialog.Trigger>
           <Dialog.Content>
             <Dialog.Header>
-              <Dialog.Title>Factory Reset?</Dialog.Title>
+              <Dialog.Title
+                >{t("settings.factoryReset.dialogTitle")}</Dialog.Title
+              >
               <Dialog.Description>
-                Are you sure you want to factory reset your keyboard?
+                {t("settings.factoryReset.dialogDescription")}
               </Dialog.Description>
             </Dialog.Header>
             <Dialog.Footer>
               <Dialog.Close>
                 {#snippet child({ props })}
-                  <Button size="sm" variant="outline" {...props}>Cancel</Button>
+                  <Button size="sm" variant="outline" {...props}
+                    >{t("common.cancel")}</Button
+                  >
                 {/snippet}
               </Dialog.Close>
               <Dialog.Close onclick={() => profileQuery.factoryReset()}>
                 {#snippet child({ props })}
                   <Button size="sm" variant="destructive" {...props}>
-                    Factory Reset
+                    {t("settings.factoryReset.button")}
                   </Button>
                 {/snippet}
               </Dialog.Close>

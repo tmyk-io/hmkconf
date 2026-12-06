@@ -15,6 +15,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 <script lang="ts">
   import GithubLink from "./github-link.svelte"
+  import LanguageSwitcher from "./language-switcher.svelte"
   import ThemeSwitcher from "./theme-switcher.svelte"
 </script>
 
@@ -24,6 +25,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   </div>
   <div class="flex shrink-0 items-center gap-2">
     <GithubLink />
+    <LanguageSwitcher />
     <ThemeSwitcher />
   </div>
 </footer>

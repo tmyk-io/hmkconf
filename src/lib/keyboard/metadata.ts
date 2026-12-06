@@ -113,6 +113,9 @@ export const keyboardMetadataSchema = z
       .default(4),
     numMacroNodes: z.int().min(1).max(HMK_MAX_NUM_MACRO_NODES).default(128),
     numCombos: z.int().min(1).max(HMK_MAX_NUM_COMBOS).default(16),
+    // Total switch travel in millimeters. Older firmware metadata does not
+    // include this field, so fall back to the previous 4.0 mm assumption.
+    switchTravel: z.number().positive().max(10).default(4),
 
     layout: keyboardLayoutSchema,
     defaultKeymap: z.array(z.array(keycodeSchema)).optional(),

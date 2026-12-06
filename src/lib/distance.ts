@@ -16,7 +16,14 @@
 import { HMK_MAX_DISTANCE, HMK_MIN_DISTANCE } from "./libhmk"
 
 export const SWITCH_DISTANCE_UNIT = 80
-export const SWITCH_DISTANCE_MM = 4
+
+const DEFAULT_SWITCH_TRAVEL_MM = 4
+// The configurator shows one keyboard at a time and sets this when it mounts.
+let switchTravelMm = DEFAULT_SWITCH_TRAVEL_MM
+
+export function setSwitchTravel(travelMm: number) {
+  switchTravelMm = travelMm
+}
 
 export function unitToDistance(v: number) {
   return Math.max(
@@ -30,7 +37,7 @@ export function distanceToUnit(v: number) {
 }
 
 export function displayUnitDistance(v: number, decimal = 2) {
-  return ((v * SWITCH_DISTANCE_MM) / SWITCH_DISTANCE_UNIT).toFixed(decimal)
+  return ((v * switchTravelMm) / SWITCH_DISTANCE_UNIT).toFixed(decimal)
 }
 
 export function displayDistance(v: number, decimal = 2) {

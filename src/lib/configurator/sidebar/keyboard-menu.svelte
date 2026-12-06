@@ -22,6 +22,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   } from "@lucide/svelte"
   import * as DropdownMenu from "$lib/components/ui/dropdown-menu"
   import * as Sidebar from "$lib/components/ui/sidebar"
+  import { t } from "$lib/i18n"
   import { displayUInt16 } from "$lib/integer"
   import { keyboardContext } from "$lib/keyboard"
 
@@ -67,7 +68,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
             {#snippet child({ props })}
               <a href="/" {...props}>
                 <LogOutIcon class="size-4" />
-                Exit Demo
+                {t("app.exitDemo")}
               </a>
             {/snippet}
           </DropdownMenu.Item>
@@ -77,7 +78,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
             onSelect={() => keyboard.forget()}
           >
             <CableIcon class="size-4" />
-            Disconnect
+            {t("app.disconnect")}
           </DropdownMenu.Item>
         {/if}
       </DropdownMenu.Content>

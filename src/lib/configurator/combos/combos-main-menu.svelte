@@ -18,6 +18,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import FixedScrollArea from "$lib/components/fixed-scroll-area.svelte"
   import { Button } from "$lib/components/ui/button"
   import * as Empty from "$lib/components/ui/empty"
+  import { t } from "$lib/i18n"
   import { keyboardContext } from "$lib/keyboard"
   import { COMBO_KEY_NONE } from "$lib/libhmk/combos"
   import { combosStateContext } from "../context.svelte"
@@ -37,11 +38,13 @@ this program. If not, see <https://www.gnu.org/licenses/>.
       0,
     ),
   )
+  const countLabel = $derived(String(count ?? 0).padStart(2, "0"))
+  const maxLabel = $derived(String(numCombos).padStart(2, "0"))
 </script>
 
 <div class="grid size-full grid-cols-[28rem_minmax(0,1fr)]">
   <FixedScrollArea class="flex flex-col gap-4 p-4">
-    <div class="font-semibold">Add Combo</div>
+    <div class="font-semibold">{t("combos.addTitle")}</div>
     <Button
       class="size-full gap-4 px-4 py-2"
       onclick={() => combosState.createOpen()}
@@ -50,23 +53,24 @@ this program. If not, see <https://www.gnu.org/licenses/>.
     >
       <CombineIcon class="size-6" />
       <div class="grid text-left text-sm text-wrap">
-        <span class="font-medium">Combo</span>
+        <span class="font-medium">{t("combos.itemTitle")}</span>
         <span class="font-normal text-muted-foreground">
-          Press 2–4 keys together within a term to emit one result keycode.
+          {t("combos.itemDescription")}
         </span>
       </div>
     </Button>
   </FixedScrollArea>
   <FixedScrollArea class="flex flex-col gap-4 p-4">
     <div class="font-semibold">
-      Active Combos ({String(count ?? 0).padStart(2, "0")}/{String(
-        numCombos,
-      ).padStart(2, "0")})
+      {t("combos.activeCount", {
+        count: countLabel,
+        max: maxLabel,
+      })}
     </div>
     {#if !combos || !count}
       <Empty.Root class="border border-dashed">
         <Empty.Header>
-          <Empty.Description>No active combos...</Empty.Description>
+          <Empty.Description>{t("combos.empty")}</Empty.Description>
         </Empty.Header>
       </Empty.Root>
     {:else}

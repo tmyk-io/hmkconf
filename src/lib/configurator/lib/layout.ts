@@ -23,6 +23,7 @@ import {
   SettingsIcon,
   SquareChevronUpIcon,
 } from "@lucide/svelte"
+import type { MessageKey } from "$lib/i18n"
 import type { Feature } from "$lib/libhmk"
 import type { Component } from "svelte"
 import type { ConfiguratorTabs } from "../context.svelte"
@@ -31,9 +32,9 @@ export const MIN_WINDOW_WIDTH = 1024
 export const MIN_WINDOW_HEIGHT = 768
 
 export type SidebarTabGroup = {
-  group: string
+  groupKey: MessageKey
   tabs: {
-    label: string
+    labelKey: MessageKey
     value: ConfiguratorTabs
     icon: Component
     feature?: Feature
@@ -42,31 +43,35 @@ export type SidebarTabGroup = {
 
 export const sidebarTabGroups: SidebarTabGroup[] = [
   {
-    group: "Profiles",
-    tabs: [{ label: "Profiles", value: "profiles", icon: Grid2x2Icon }],
+    groupKey: "nav.group.profiles",
+    tabs: [{ labelKey: "nav.profiles", value: "profiles", icon: Grid2x2Icon }],
   },
   {
-    group: "Keyboard Configuration",
+    groupKey: "nav.group.keyboard",
     tabs: [
-      { label: "Remap", value: "remap", icon: PencilIcon },
-      { label: "Performance", value: "performance", icon: GaugeIcon },
+      { labelKey: "nav.remap", value: "remap", icon: PencilIcon },
+      { labelKey: "nav.performance", value: "performance", icon: GaugeIcon },
       {
-        label: "Advanced Keys",
+        labelKey: "nav.advancedKeys",
         value: "advanced-keys",
         icon: SquareChevronUpIcon,
       },
       {
-        label: "Combos",
+        labelKey: "nav.combos",
         value: "combos",
         icon: CombineIcon,
         feature: "combos",
       },
-      { label: "Gamepad", value: "gamepad", icon: Gamepad2Icon },
-      { label: "Calibration", value: "calibration", icon: CrosshairIcon },
+      { labelKey: "nav.gamepad", value: "gamepad", icon: Gamepad2Icon },
+      {
+        labelKey: "nav.calibration",
+        value: "calibration",
+        icon: CrosshairIcon,
+      },
     ],
   },
   {
-    group: "Settings",
-    tabs: [{ label: "Settings", value: "settings", icon: SettingsIcon }],
+    groupKey: "nav.group.settings",
+    tabs: [{ labelKey: "nav.settings", value: "settings", icon: SettingsIcon }],
   },
 ]

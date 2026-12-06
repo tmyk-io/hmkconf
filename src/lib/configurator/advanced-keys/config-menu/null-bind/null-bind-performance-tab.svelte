@@ -18,6 +18,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import Switch from "$lib/components/switch.svelte"
   import { actuationQueryContext } from "$lib/configurator/queries/actuation-query.svelte"
   import { distanceToUnit, SWITCH_DISTANCE_UNIT } from "$lib/distance"
+  import { t } from "$lib/i18n"
   import {
     DEFAULT_ACTUATION_POINT,
     DEFAULT_RT_SENSITIVITY,
@@ -76,9 +77,9 @@ this program. If not, see <https://www.gnu.org/licenses/>.
         }))
     }
     {disabled}
-    description="Enable Rapid Trigger to compare keys only when Rapid Trigger registers a key press. Additional Rapid Trigger options are available in the Performance tab."
+    description={t("advancedKeys.nullBind.rapidTriggerDescription")}
     id="rapid-trigger"
-    title="Enable Rapid Trigger"
+    title={t("advancedKeys.nullBind.rapidTriggerTitle")}
   />
   <DistanceSlider
     bind:committed={
@@ -89,12 +90,12 @@ this program. If not, see <https://www.gnu.org/licenses/>.
           actuationPoint: v,
         }))
     }
-    description="Set the actuation point at which Null Bind becomes active."
+    description={t("advancedKeys.nullBind.actuationPointDescription")}
     {disabled}
     max={action.bottomOutPoint > 0
       ? distanceToUnit(action.bottomOutPoint)
       : SWITCH_DISTANCE_UNIT}
-    title="Actuation Point"
+    title={t("advancedKeys.nullBind.actuationPointTitle")}
   />
   {#if action.bottomOutPoint > 0}
     <DistanceSlider
@@ -102,10 +103,10 @@ this program. If not, see <https://www.gnu.org/licenses/>.
         () => action.bottomOutPoint,
         (v) => configMenuState.updateAction({ ...action, bottomOutPoint: v })
       }
-      description="Set the actuation point at which the key is considered fully pressed."
+      description={t("advancedKeys.nullBind.bottomOutPointDescription")}
       {disabled}
       min={optMap(currentActuation?.actuationPoint, distanceToUnit)}
-      title="Bottom Out Point"
+      title={t("advancedKeys.nullBind.bottomOutPointTitle")}
     />
   {/if}
 </div>

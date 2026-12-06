@@ -17,10 +17,26 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import { Button } from "$lib/components/ui/button"
   import { analogCurvePresets } from "$lib/configurator/lib/gamepad"
   import { gamepadQueryContext } from "$lib/configurator/queries/gamepad-query.svelte"
+  import { t, type MessageKey } from "$lib/i18n"
   import { HMK_MAX_DISTANCE, HMK_MIN_DISTANCE } from "$lib/libhmk"
 
   const gamepadQuery = gamepadQueryContext.get()
   const { current: options } = $derived(gamepadQuery.gamepadOptions)
+
+  const presetLabels: Record<string, MessageKey> = {
+    Linear: "gamepad.preset.linear",
+    Aggressive: "gamepad.preset.aggressive",
+    Slow: "gamepad.preset.slow",
+    Smooth: "gamepad.preset.smooth",
+    Step: "gamepad.preset.step",
+    Instant: "gamepad.preset.instant",
+    Digital: "gamepad.preset.digital",
+  }
+
+  const presetLabel = (name: string) => {
+    const key = presetLabels[name]
+    return key ? t(key) : name
+  }
 </script>
 
 <div class="flex flex-wrap gap-2">
@@ -53,7 +69,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
           vector-effect="non-scaling-stroke"
         />
       </svg>
-      {name}
+      {presetLabel(name)}
     </Button>
   {/each}
 </div>

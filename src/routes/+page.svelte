@@ -20,6 +20,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import Footer from "$lib/components/footer.svelte"
   import { Button } from "$lib/components/ui/button"
   import Configurator from "$lib/configurator/configurator.svelte"
+  import { t } from "$lib/i18n"
   import type { Keyboard } from "$lib/keyboard"
   import { connect } from "$lib/keyboard/hmk-keyboard.svelte"
   import { HMK_FIRMWARE_MAX_VERSION } from "$lib/libhmk"
@@ -30,13 +31,13 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   const handleConnect = async () => {
     try {
       keyboard = await connect(({ metadata: { name } }) => {
-        toast.success(`${name} disconnected.`)
+        toast.success(t("app.disconnected", { name }))
         keyboard = null
       })
       if (keyboard) {
-        let message = `Successfully connected to ${keyboard.metadata.name}.`
+        let message = t("app.connected", { name: keyboard.metadata.name })
         if (keyboard.version < HMK_FIRMWARE_MAX_VERSION) {
-          message += " Newer version of the firmware is available."
+          message += ` ${t("app.newFirmware")}`
         }
         toast.success(message)
       }
@@ -54,15 +55,16 @@ this program. If not, see <https://www.gnu.org/licenses/>.
       <div class="mx-auto max-w-2xl text-center">
         <h1 class="text-5xl font-semibold tracking-tight">hmkconf</h1>
         <p class="mt-4 text-lg font-medium text-wrap text-muted-foreground">
-          A web-based configurator for libhmk keyboards. Customize keyboard
-          bindings, adjust actuation points, enable Rapid Trigger, and more.
+          {t("app.tagline")}
         </p>
         <div class="mt-6 flex items-center justify-center gap-4">
           <Button onclick={() => handleConnect()} size="lg">
-            <CableIcon /> Connect Keyboard
+            <CableIcon />
+            {t("app.connect")}
           </Button>
           <Button href="/demo" size="lg" variant="outline">
-            <ShapesIcon /> Try Demo
+            <ShapesIcon />
+            {t("app.tryDemo")}
           </Button>
         </div>
       </div>
@@ -70,14 +72,14 @@ this program. If not, see <https://www.gnu.org/licenses/>.
         <div class="overflow-hidden rounded-xl border shadow-md">
           <img
             class="dark:hidden"
-            alt="Screenshot"
+            alt={t("app.screenshot")}
             src={screenshot}
             width="1024"
             height="768"
           />
           <img
             class="not-dark:hidden"
-            alt="Screenshot"
+            alt={t("app.screenshot")}
             src={screenshotDark}
             width="1024"
             height="768"

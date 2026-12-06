@@ -25,6 +25,7 @@ import {
   ToggleLeftIcon,
   WorkflowIcon,
 } from "@lucide/svelte"
+import type { MessageKey } from "$lib/i18n"
 import { displayUInt8 } from "$lib/integer"
 import type { KeyboardMetadata } from "$lib/keyboard/metadata"
 import type { Feature } from "$lib/libhmk"
@@ -48,8 +49,10 @@ import type { Component } from "svelte"
 export type AdvancedKeyMetadata = {
   type: HMK_AKType
   icon: Component
-  title: string
-  description: string
+  titleKey: MessageKey
+  descriptionKey: MessageKey
+  titleParams?: Record<string, string | number>
+  descriptionParams?: Record<string, string | number>
   numKeys: number
   keycodes: Keycode[]
   feature?: Feature
@@ -59,45 +62,40 @@ export const advancedKeyMetadata: AdvancedKeyMetadata[] = [
   {
     type: HMK_AKType.NULL_BIND,
     icon: MoveHorizontalIcon,
-    title: "Null Bind",
-    description:
-      "Monitor 2 selected keys and register them according to your chosen behavior.",
+    titleKey: "advancedKeys.nullBind.title",
+    descriptionKey: "advancedKeys.nullBind.description",
     numKeys: 2,
     keycodes: [Keycode.AK_NULL_BIND_PRIMARY, Keycode.AK_NULL_BIND_SECONDARY],
   },
   {
     type: HMK_AKType.DYNAMIC_KEYSTROKE,
     icon: LayersIcon,
-    title: "Dynamic Keystroke",
-    description:
-      "Assign up to 4 bindings to a single key. Each binding can be configured with 4 different actions based on the key's position.",
+    titleKey: "advancedKeys.dks.title",
+    descriptionKey: "advancedKeys.dks.description",
     numKeys: 1,
     keycodes: [Keycode.AK_DYNAMIC_KEYSTROKE],
   },
   {
     type: HMK_AKType.TAP_HOLD,
     icon: LayoutTemplateIcon,
-    title: "Tap-Hold",
-    description:
-      "Register different bindings depending on whether the key is tapped or held.",
+    titleKey: "advancedKeys.tapHold.title",
+    descriptionKey: "advancedKeys.tapHold.description",
     numKeys: 1,
     keycodes: [Keycode.AK_TAP_HOLD],
   },
   {
     type: HMK_AKType.TOGGLE,
     icon: ToggleLeftIcon,
-    title: "Toggle",
-    description:
-      "Toggle between key press and release states. Hold the key for a normal key behavior.",
+    titleKey: "advancedKeys.toggle.title",
+    descriptionKey: "advancedKeys.toggle.description",
     numKeys: 1,
     keycodes: [Keycode.AK_TOGGLE],
   },
   {
     type: HMK_AKType.MACRO,
     icon: WorkflowIcon,
-    title: "Macro",
-    description:
-      "Run a sequence of configurable actions when the key is pressed.",
+    titleKey: "advancedKeys.macro.title",
+    descriptionKey: "advancedKeys.macro.description",
     numKeys: 1,
     keycodes: [Keycode.AK_MACRO],
     feature: "advancedKeyMacro",
@@ -110,8 +108,9 @@ export function getAdvancedKeyMetadata(type: HMK_AKType): AdvancedKeyMetadata {
     metadata ?? {
       type,
       icon: FileQuestionMarkIcon,
-      title: `Unknown ${displayUInt8(type)}`,
-      description: "This Advanced Key type is not recognized.",
+      titleKey: "advancedKeys.unknownTitle",
+      descriptionKey: "advancedKeys.unknownDescription",
+      titleParams: { type: displayUInt8(type) },
       numKeys: 0,
       keycodes: [],
     }
@@ -203,35 +202,37 @@ export function createAdvancedKey(
 
 export type NullBindBehaviorMetadata = {
   behavior: HMK_NullBindBehavior
-  title: string
-  description: string
+  titleKey: MessageKey
+  descriptionKey: MessageKey
+  titleParams?: Record<string, string | number>
+  descriptionParams?: Record<string, string | number>
 }
 
 export const nullBindBehaviorMetadata: NullBindBehaviorMetadata[] = [
   {
     behavior: HMK_NullBindBehavior.LAST,
-    title: "Last Input Priority",
-    description: "Activate the key that was pressed last.",
+    titleKey: "advancedKeys.nullBind.last.title",
+    descriptionKey: "advancedKeys.nullBind.last.description",
   },
   {
     behavior: HMK_NullBindBehavior.PRIMARY,
-    title: "Absolute Priority (Key 1)",
-    description: "Key 1 will take priority over Key 2.",
+    titleKey: "advancedKeys.nullBind.primary.title",
+    descriptionKey: "advancedKeys.nullBind.primary.description",
   },
   {
     behavior: HMK_NullBindBehavior.SECONDARY,
-    title: "Absolute Priority (Key 2)",
-    description: "Key 2 will take priority over Key 1.",
+    titleKey: "advancedKeys.nullBind.secondary.title",
+    descriptionKey: "advancedKeys.nullBind.secondary.description",
   },
   {
     behavior: HMK_NullBindBehavior.NEUTRAL,
-    title: "Neutral",
-    description: "Neither key will be activated.",
+    titleKey: "advancedKeys.nullBind.neutral.title",
+    descriptionKey: "advancedKeys.nullBind.neutral.description",
   },
   {
     behavior: HMK_NullBindBehavior.DISTANCE,
-    title: "Distance Priority (Rappy Snappy)",
-    description: "Activate whichever key is pressed down further.",
+    titleKey: "advancedKeys.nullBind.distance.title",
+    descriptionKey: "advancedKeys.nullBind.distance.description",
   },
 ]
 
@@ -242,8 +243,9 @@ export function getNullBindBehaviorMetadata(
   return (
     metadata ?? {
       behavior,
-      title: `Unknown ${displayUInt8(behavior)}`,
-      description: "This Null Bind behavior is not recognized.",
+      titleKey: "advancedKeys.unknownTitle",
+      descriptionKey: "advancedKeys.nullBind.unknownDescription",
+      titleParams: { type: displayUInt8(behavior) },
     }
   )
 }
@@ -254,14 +256,20 @@ export const DKS_ACTION_SIZE = 32
 
 export type DynamicKeystrokeHeader = {
   icon: Component
-  tooltip: string
+  tooltipKey: MessageKey
 }
 
 export const dynamicKeystrokeHeaders: DynamicKeystrokeHeader[] = [
-  { icon: ArrowDownFromLineIcon, tooltip: "Key press" },
-  { icon: ArrowDownToLineIcon, tooltip: "Key fully pressed" },
-  { icon: ArrowUpFromLineIcon, tooltip: "Key release from fully pressed" },
-  { icon: ArrowUpToLineIcon, tooltip: "Key release" },
+  { icon: ArrowDownFromLineIcon, tooltipKey: "advancedKeys.dks.header.press" },
+  {
+    icon: ArrowDownToLineIcon,
+    tooltipKey: "advancedKeys.dks.header.fullyPressed",
+  },
+  {
+    icon: ArrowUpFromLineIcon,
+    tooltipKey: "advancedKeys.dks.header.releaseFromFullyPressed",
+  },
+  { icon: ArrowUpToLineIcon, tooltipKey: "advancedKeys.dks.header.release" },
 ]
 
 export function bitmapToIntervals(bitmap: HMK_DKSAction[]) {

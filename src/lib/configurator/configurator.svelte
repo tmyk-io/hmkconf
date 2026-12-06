@@ -14,6 +14,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
+  import { setSwitchTravel } from "$lib/distance"
   import { keyboardContext, type Keyboard } from "$lib/keyboard"
   import { Tabs } from "bits-ui"
   import { setConfiguratorStateContext } from "./context.svelte"
@@ -33,6 +34,8 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
   // svelte-ignore state_referenced_locally
   keyboardContext.set(keyboard)
+  // svelte-ignore state_referenced_locally
+  setSwitchTravel(keyboard.metadata.switchTravel)
   setConfiguratorStateContext()
   setConfiguratorQueryContext()
 </script>

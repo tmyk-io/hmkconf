@@ -15,20 +15,25 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 <script lang="ts">
   import { Toaster } from "$lib/components/ui/sonner"
+  import { i18n, t } from "$lib/i18n"
   import "../app.css"
   import "@fontsource-variable/geist/wght.css"
   import "@fontsource-variable/geist-mono/wght.css"
   import { ModeWatcher } from "mode-watcher"
+  import { onMount } from "svelte"
 
   let { children } = $props()
+
+  onMount(() => i18n.init())
+
+  $effect(() => {
+    document.documentElement.lang = i18n.locale
+  })
 </script>
 
 <svelte:head>
   <title>hmkconf</title>
-  <meta
-    name="description"
-    content="A web-based configurator for libhmk keyboards"
-  />
+  <meta name="description" content={t("app.metaDescription")} />
   <link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="48x48" />
   <link rel="icon" href="/icon0.svg" type="image/svg+xml" sizes="any" />
   <link rel="icon" href="/icon1.png" type="image/png" sizes="96x96" />
