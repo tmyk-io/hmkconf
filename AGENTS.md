@@ -24,7 +24,7 @@ For UI work without a physical keyboard, use the demo route:
 - URL: http://localhost:5173/demo
 - Entry: `src/routes/demo/+page.svelte` → `DemoKeyboard` in `src/lib/keyboard/demo-keyboard.svelte.ts`
 
-Real connect on `/` needs WebHID (`navigator.hid`) and a Chromium-based browser with a libhmk keyboard.
+On `/`, click **Connect Keyboard** to authorize and open a libhmk keyboard. A Chromium-based browser with WebHID (`navigator.hid`) is required. An already authorized keyboard reconnects directly; otherwise the browser's device picker opens. Without a connected keyboard, `/` shows the app shell and a connect prompt instead of the key layout.
 
 ## Important paths
 
